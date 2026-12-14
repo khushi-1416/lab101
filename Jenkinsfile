@@ -2,31 +2,31 @@ pipeline {
     agent any
     stages {
          stage('Checkout') {
-            step{
+            steps{
                checkout scm
             }
          }
          stage('Build') {
-             step{
+             steps{
                 echo 'Compiling java application'
                 bat 'javac App.java AppTest.java'
              }
          }
          stage('Test') {
-             step{
+             steps{
                 echo 'Executing automated tests'
                 bat 'java -cp . AppTest'
              }
          }
          stage('Run Application') {
-             step{
+             steps{
                 echo 'Running java application'
                 bat 'java -cp . App'
              }
          }
     }
-    posts {
-        sucess {
+    post {
+        success {
             echo 'CI pipeline running sucesfully'
         }
         failure {
