@@ -3,7 +3,7 @@ pipeline {
     stages {
          stage('Checkout') {
             step{
-               Checkout scm
+               checkout scm
             }
          }
          stage('Build') {
